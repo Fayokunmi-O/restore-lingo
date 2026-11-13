@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Secrets: NEVER commit the real .env (it holds the DB connection string and session secret)
+.env
+.env.*
+!.env.example
+
+# OS / editor noise
+.DS_Store
+.vscode/
+.idea/
+npm-debug.log*
+
+# Python virtual environment for the audio generator (about 1 GB)
+tools/tts/.venv/
+__pycache__/
+tools/tts/.venv-omni/
+# Downloaded voice models (several GB; re-download with npm run audio:omni:setup)
+tools/tts/models/
+
+# Voice Lab alternative voices (local-only tool, ~150 MB; regenerate with the audio scripts)
+tools/voice-lab/candidates/

@@ -1,0 +1,33 @@
+{
+  "name": "restore-lingo",
+  "version": "0.1.0",
+  "description": "A Duolingo-style web app for learning indigenous Nigerian languages (Yoruba, Igbo, Hausa).",
+  "main": "server/server.js",
+  "private": true,
+  "engines": {
+    "node": ">=18.11"
+  },
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js",
+    "seed": "node seed/seed.js",
+    "seed:check": "node seed/seed.js --dry-run",
+    "audio:setup": "${PYTHON:-python3} -m venv tools/tts/.venv && tools/tts/.venv/bin/pip install -r tools/tts/requirements.txt",
+    "audio": "tools/tts/.venv/bin/python tools/tts/generate_audio.py",
+    "audio:omni:setup": "${PYTHON:-python3} -m venv tools/tts/.venv-omni && tools/tts/.venv-omni/bin/pip install -r tools/tts/requirements-omni.txt && tools/tts/.venv-omni/bin/python -I tools/tts/download_models.py",
+    "audio:omni": "tools/tts/.venv-omni/bin/python tools/tts/generate_omnivoice.py",
+    "lab": "echo \"Voice Lab: http://localhost:${PORT:-3000}/lab (start the app with npm run dev first)\"",
+    "test": "node --test test/",
+    "security": "node security/attack-tests.mjs"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "connect-mongo": "^6.0.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^8.7.4",
+    "express-session": "^1.19.0",
+    "express-validator": "^7.3.2",
+    "mongoose": "^8.9.5"
+  }
+}
